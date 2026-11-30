@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demand Pulse AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">DP</span><div><b>DEMAND PULSE AI</b><small>Demand intelligence platform</small></div></div>
+    <span class="demo-tag">PROTOTYPE · DEMO DATA</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">TWO SECTORS. TWO AI ENGINES.</p>
+      <h1>Understand demand<br><span>before it changes.</span></h1>
+      <p class="intro">Explore independent demand-pressure predictions for real estate and automobiles.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">PREDICTION WORKSPACE</p><h2>Run a market analysis</h2></div><span class="live-dot">● Ready</span></div>
+      <div class="controls">
+        <label>Industry
+          <select id="sector">
+            <option value="real_estate">Real Estate</option>
+            <option value="automobile">Automobile</option>
+          </select>
+        </label>
+        <label>Region
+          <select id="region"><option>Loading...</option></select>
+        </label>
+        <button id="runBtn">Generate prediction <span>→</span></button>
+      </div>
+      <p id="status" class="status">Choose an industry and region to begin.</p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="result-head"><div><p class="eyebrow">MODEL OUTPUT</p><h2 id="resultTitle">Prediction</h2></div><span id="pressureBadge" class="pressure-badge">—</span></div>
+      <div class="metric-grid">
+        <article class="metric"><small>Predicted demand index</small><strong id="demand">—</strong><span id="predYear">Next year</span></article>
+        <article class="metric"><small>Latest supply index</small><strong id="supply">—</strong><span>Baseline from demo data</span></article>
+        <article class="metric"><small>Demand pressure</small><strong id="pressure">—</strong><span>Demand compared with supply</span></article>
+      </div>
+      <div class="lower-grid">
+        <article class="subpanel"><h3>Top model factors</h3><div id="factors"></div></article>
+        <article class="subpanel"><h3>Model evaluation</h3><p>Mean absolute error (MAE): <b id="mae">—</b></p><p>R² score: <b id="r2">—</b></p><small>Evaluation uses a chronological holdout where possible.</small></article>
+      </div>
+      <p id="notice" class="notice"></p>
+    </section>
+    <footer>DEMAND PULSE AI · Academic prototype · Validate with official datasets before drawing real-world conclusions.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
